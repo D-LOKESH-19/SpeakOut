@@ -1,0 +1,292 @@
+/* ---------- App Layout ---------- */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #eef2f7; /* soft light blue-gray background */
+  color: #333;
+}
+
+.app {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.app-header {
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: center;
+  color: #2b2b2b;
+  margin-bottom: 10px;
+}
+
+/* ---------- Filter Buttons ---------- */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-buttons button {
+  padding: 6px 15px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: #d1d9e6;
+  color: #333;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover {
+  background: #4f9cf9;
+  color: #fff;
+  box-shadow: 0 4px 8px rgba(79,156,249,0.4);
+}
+
+/* ---------- Thoughts Holder ---------- */
+.thoughts-container {
+  flex: 1;
+  padding: 20px 0;
+  display: flex;
+  justify-content: center; /* center holder */
+}
+.empty-message {
+  font-size: 1rem;
+  color: #777;
+  text-align: center;
+  margin-top: 20px;
+  font-style: italic;
+}
+.thoughts-holder {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.thoughts-holder h2 {
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  color: #2b2b2b;
+}
+
+.thoughts-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, 1fr); /* 📱 default: 2 per row */
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  max-height: 340px;
+}
+
+/* Tablets / medium screens */
+@media (min-width: 768px) {
+  .thoughts-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 per row */
+  }
+}
+
+/* Laptops / large screens */
+@media (min-width: 1024px) {
+  .thoughts-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 per row */
+  }
+}
+
+/* ---------- Thought Card ---------- */
+.thought-card {
+  padding: 12px 15px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.thought-card div:first-child {
+  font-size: 1rem;
+}
+
+.thought-card div:last-child {
+  font-size: 0.75rem;
+  margin-top: 6px;
+  color: #555;
+}
+.thought-card:hover{
+  transform: scale(1.03);
+  box-shadow: 0px 0px 5px hsl(0, 0% ,60%);
+}
+
+/* ---------- Mood Colors ---------- */
+.thought-card.Happy {
+  border-left: 6px solid #ffd166;
+  background: #fff8e1;
+}
+
+.thought-card.Sad {
+  border-left: 6px solid #4a90e2;
+  background: #e6f0fa;
+}
+
+.thought-card.Angry {
+  border-left: 6px solid #f05d5e;
+  background: #fdecea;
+}
+
+.thought-card.Neutral {
+  border-left: 6px solid #9b9b9b;
+  background: #f5f5f5;
+}
+
+/* ---------- Delete Button ---------- */
+.thought-card button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #ff4d4d;
+  transition: transform 0.2s ease;
+}
+
+.thought-card button:hover {
+  transform: scale(1.2);
+}
+
+/* ---------- User Input Area ---------- */
+.user-input-fixed {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  padding: 10px 0;
+  background: #eef2f7;
+  z-index: 10;
+}
+
+.user-input-area {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 700px;
+  background: #ffffff;
+  border-radius: 50px;
+  padding: 8px 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.user-input-area input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  border-radius: 50px;
+  padding: 8px 12px;
+}
+
+.user-input-area button.send-btn {
+  background: #4f9cf9;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(79,156,249,0.4);
+  transition: all 0.2s ease;
+}
+
+.user-input-area button.send-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 12px rgba(79,156,249,0.6);
+}
+
+.user-input-area button.mic-btn {
+  background: #ff6b6b;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(255,107,107,0.4);
+  transition: all 0.2s ease;
+}
+
+.user-input-area button.mic-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 12px rgba(255,107,107,0.6);
+}
+
+/* ---------- Thought Popup ---------- */
+.thought-popup, .motivation-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 450px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  padding: 20px;
+  z-index: 100;
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+.thought-popup h3, .motivation-popup h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.thought-popup p, .motivation-popup p {
+  font-size: 1rem;
+  color: #555;
+  margin: 10px 0 0 0;
+}
+
+.thought-popup button.close-btn, .motivation-popup button.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #888;
+}
+
+.thought-popup button.close-btn:hover, .motivation-popup button.close-btn:hover {
+  color: #ff4d4d;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -55%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}

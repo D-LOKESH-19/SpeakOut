@@ -1,0 +1,10 @@
+.history {
+  margin: 30px auto;
+  width: 80%;
+}
+
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}

@@ -1,0 +1,58 @@
+.thought-card {
+  background: #f4f4f4;
+  padding: 12px;
+  border-radius: 8px;
+  width: 200px;
+  max-height: 240px;        /* fixed height */
+  overflow-y: auto;         /* vertical scroll if needed */
+  word-break: break-word;   /* wrap long words */
+  cursor: pointer;
+  transition: 0.3s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.thought-text {
+  text-align: justify;       /* align text left & right */
+  text-justify: inter-word;
+  line-height: 1.2;
+  padding-right: 5px;  
+  margin-bottom: 10px;
+       /* space between text and scrollbar */
+}
+
+/* Chrome/Edge/Safari scrollbar style */
+.thought-card::-webkit-scrollbar {
+  width: 6px;   
+/* thin scrollbar */
+}
+
+.thought-card::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 5px;
+  width: 1px;
+}
+
+.thought-card::-webkit-scrollbar-track {
+  background: transparent;   /* or a light color if needed */
+}
+
+/* hover effect */
+.thought-card:hover {
+  background: #ddd;
+  transform: scale(1.03);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.thought-card-footer {
+  display: flex;
+  position: relative;
+  margin-top: 10px;
+}
+.thought-card-footer .deleted-bin{
+  position: absolute;
+  top: -12px;
+  right: 10px;
+  font-size: 1.4rem;
+
+}
